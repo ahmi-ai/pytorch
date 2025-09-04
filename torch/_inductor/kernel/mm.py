@@ -332,6 +332,12 @@ def tuned_addmm(inp, mat1, mat2, *, alpha=1, beta=1, layout=None):
     ordered_kwargs_for_cpp_kernel = ("beta", "alpha")
     m, n, k, layout, mat1, mat2, inp_expanded = mm_args(mat1, mat2, inp, layout=layout)
     static_shape, is_nonzero = _is_static_problem(layout)
+
+    # bugfix: mat1 should not be broadcasted for addmm
+    if mat1.shape[-1] > 0 and all(i == 1 for i in mat1.shape[:-1]):
+        if mat1.layout.stride == [0, 1]:
+            mat1.layout.stride[0] = mat1.shape[-1]
+
     if (not is_nonzero) or (not use_max_autotune()):
         # Use a FlexibleLayout if we are not autotuning.
         # This allows padding strides for the output.
