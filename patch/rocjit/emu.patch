@@ -1,0 +1,18 @@
+diff --git a/torch/cuda/__init__.py b/torch/cuda/__init__.py
+index 23d297b6d95..5fa0f307cb3 100644
+--- a/torch/cuda/__init__.py
++++ b/torch/cuda/__init__.py
+@@ -1050,6 +1050,13 @@ def device_count() -> int:
+         See :ref:`multiprocessing-poison-fork-note` for more details.
+     """
+     global _cached_device_count
++
++    # @bodhi: patch for emu:
++    if os.environ.get("LD_PRELOAD", "").find("librocjitsu_kmd.so") >= 0:
++        if _cached_device_count is None or _cached_device_count <= 0:
++            _cached_device_count = torch._C._cuda_getDeviceCount()
++        return _cached_device_count
++
+     if not _is_compiled():
+         return 0
+     if _cached_device_count is not None:
