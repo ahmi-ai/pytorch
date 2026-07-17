@@ -33,6 +33,12 @@ if(NOT __AOTRITON_INCLUDED)
       "a1d731745929b61598d088eeaad31d8a82a27032aa51e3a7c831e45a99e095c2"  # rocm7.1
       "5b97e8d041b160c84085961f3d3bd7b9890642b146bacb04c991aa9ad6a8dca8"  # rocm7.2
       )
+  # AOTriton GPU image entries are version-locked to __AOTRITON_VER: the image
+  # tarball filename embeds the release version (see aotriton_download_image),
+  # and __AOTRITON_IMAGE_LIST is positionally paired with
+  # __AOTRITON_IMAGE_SHA256_LIST. Adding a new arch's pre-compiled image
+  # therefore requires bumping to an AOTriton release that publishes it and
+  # adding the image name and its SHA256 together.
   set(__AOTRITON_IMAGE_LIST
       "amd-gfx90a"
       "amd-gfx942"
