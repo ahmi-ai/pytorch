@@ -51,6 +51,6 @@
   >>> import torch
   >>> A = torch.randn((16,16), device="cuda")
   >>> B = torch.randn((16,16), device="cuda")
-  >>> torch.allclose((A@B).cpu(), A.cpu()@B.cpu())
+  >>> (A@B).cpu()
   ```
 
